@@ -1,5 +1,5 @@
-import { FocusPortfolio } from "@/components/focus-portfolio";
+import { Workspace } from "@/components/workspace";
 
 export default function Home() {
-  return <FocusPortfolio />;
+  return <Workspace />;
 }

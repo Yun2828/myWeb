@@ -1,0 +1,5 @@
+import Link from "next/link";
+import { SiteHeader } from "@/components/site-page";
+
+type Props = { project: { title: string; category: string; description: string; highlights: string[]; technologies: string[]; github?: string; status?: string } };
+export function ProjectCaseStudy({ project }: Props) { return <main className="content-page"><SiteHeader /><div className="content-page-inner"><p className="content-kicker">{project.category}{project.status ? ` · ${project.status}` : ""}</p><h1>{project.title}</h1><p className="content-intro">{project.description}</p><article className="content-card"><h2>Highlights</h2><ul className="content-list">{project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul><p className="content-tech">{project.technologies.join(" · ")}</p>{project.github && <a className="content-link" href={project.github} target="_blank" rel="noreferrer">View repository ↗</a>}</article><Link className="content-link" href="/projects">← All projects</Link></div></main>; }
