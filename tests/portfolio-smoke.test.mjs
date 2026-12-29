@@ -72,6 +72,7 @@ test("About and Activities retain their page-specific headings", async () => {
   assert.match(workspaceSource, /params\.get\("section"\)/);
   assert.match(workspaceSource, /useIsomorphicLayoutEffect/);
   assert.match(workspaceSource, /locationReady/);
+  assert.match(workspaceSource, /hash === "work" \|\| hash === "projects"\) setActive\("work"\)/);
   assert.match(workspaceSource, /View Conference Experience/);
   assert.match(portfolioSource, /officialConferenceUrl/);
   assert.match(portfolioSource, /InformsAnnual2026\/Itinerary\/PresentationDetail\.aspx\?evdid=1169/);

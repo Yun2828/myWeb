@@ -280,8 +280,8 @@ export function Workspace() {
       const params = new URLSearchParams(window.location.search);
       const section = params.get("section") as Section | null;
       const hash = window.location.hash.replace("#", "");
-      if (hash === "work" || hash === "projects") { setActive("work"); return; }
-      if (section && workspaceSections.includes(section)) setActive(section);
+      if (hash === "work" || hash === "projects") setActive("work");
+      else if (section && workspaceSections.includes(section)) setActive(section);
       const project = params.get("project");
       if (section === "work" && project && allWorkNodes.some((node) => node.id === project)) { setSelectedWorkId(project); setPinnedWorkId(project); }
       const activity = params.get("activity");
