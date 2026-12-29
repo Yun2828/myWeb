@@ -4,11 +4,13 @@ import Link from "next/link";
 import { contactEmail, githubRepositoriesUrl, linkedinUrl, youtubeUrl } from "@/data/portfolio";
 import { LivingNetwork } from "@/components/living-network";
 
-type IconName = "research" | "projects" | "experience" | "about" | "notes" | "cv" | "github" | "linkedin" | "email" | "tutoring" | "youtube";
+type IconName = "overview" | "research" | "projects" | "experience" | "about" | "notes" | "cv" | "ticket" | "github" | "linkedin" | "email" | "tutoring" | "youtube";
 
 export function Icon({ name }: { name: IconName }) {
   const common = { width: 30, height: 30, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
   const paths: Record<IconName, React.ReactNode> = {
+    overview: <><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></>,
+    ticket: <><path d="M4 7a2 2 0 0 0 0 4 2 2 0 0 0 0 4v2h16v-2a2 2 0 0 0 0-4 2 2 0 0 0 0-4V5H4v2Z" /><path d="M12 5v2M12 11v2M12 17v2" /></>,
     research: <><circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8" /></>,
     projects: <><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 6l-4 12" /></>,
     experience: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" /></>,
@@ -35,7 +37,7 @@ const profileLinks: { label: string; icon: IconName; href: string; disabled?: bo
 function HubCard({ label, icon, href, disabled }: { label: string; icon: IconName; href: string; disabled?: boolean }) {
   const content = <><Icon name={icon} /><span>{label}</span></>;
   if (disabled) return <span className="hub-card is-disabled" aria-label={`${label} link not configured`}>{content}</span>;
-  return href.startsWith("/") ? <Link className="hub-card" href={href}>{content}</Link> : <a className="hub-card" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined}>{content}</a>;
+  return href.startsWith("/") ? <Link className="hub-card" href={href} target="_blank" rel="noreferrer">{content}</Link> : <a className="hub-card" href={href} target="_blank" rel="noreferrer">{content}</a>;
 }
 
 type Props = { onScrollToConstellation: () => void };
