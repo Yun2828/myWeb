@@ -4,7 +4,7 @@ import Link from "next/link";
 import { contactEmail, githubRepositoriesUrl, linkedinUrl, youtubeUrl } from "@/data/portfolio";
 import { LivingNetwork } from "@/components/living-network";
 
-type IconName = "overview" | "research" | "projects" | "experience" | "about" | "notes" | "cv" | "ticket" | "github" | "linkedin" | "email" | "tutoring" | "youtube";
+type IconName = "overview" | "research" | "projects" | "experience" | "skills" | "about" | "notes" | "cv" | "ticket" | "github" | "linkedin" | "email" | "tutoring" | "youtube";
 
 export function Icon({ name }: { name: IconName }) {
   const common = { width: 30, height: 30, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -14,6 +14,7 @@ export function Icon({ name }: { name: IconName }) {
     research: <><circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8" /></>,
     projects: <><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 6l-4 12" /></>,
     experience: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" /></>,
+    skills: <><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2" /></>,
     about: <><circle cx="12" cy="7" r="3" /><path d="M5 21a7 7 0 0 1 14 0" /></>,
     notes: <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></>,
     cv: <><path d="M6 3h9l3 3v15H6z" /><path d="M15 3v4h4M9 12h6M9 16h6" /></>,
